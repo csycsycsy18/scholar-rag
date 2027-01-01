@@ -97,7 +97,7 @@ def mistakes(rows, include_resolved=False, due_only=False):
 
 
 def mastery(rows):
-    stats = {}
+    stats: dict[str, dict] = {}
     for q in rows.values():
         weights: dict[str, float] = defaultdict(float)
         points: dict[str, float] = defaultdict(float)

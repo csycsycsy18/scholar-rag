@@ -96,7 +96,7 @@ def collect(path: Path, course: str, key=None, *, appendix_from=None, ocr=None) 
             )
         ]
     require(path.is_dir() and not appendix_from, "Invalid directory or cutoff")
-    out = []
+    out: list[Source] = []
     size = 0
     for p in sorted(path.rglob("*")):
         if p.suffix.lower() not in EXTENSIONS or not p.is_file():
@@ -134,7 +134,7 @@ def head(db, key):
 def preview(db, sources):
     require(sources and len(set(s.key for s in sources)) == len(sources), "Duplicate logical keys")
     plans = []
-    seen = {}
+    seen: dict[str, str] = {}
     for s in sources:
         h = head(db, s.key)
         require(not h or s.subject == h["subject"], "Subject mismatch for this document")

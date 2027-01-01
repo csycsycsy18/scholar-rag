@@ -53,7 +53,7 @@ def normalize_answer(question, raw):
 def normalize(data: dict) -> dict:
     require(isinstance(data, dict) and not (set(data) - FIELDS), "Unsupported question field")
     q = dict(data)
-    q["subject"] = subject(q.get("subject"))
+    q["subject"] = subject(q.get("subject", ""))
     year, seq = q.get("year"), q.get("number")
     require(
         type(year) is int and 1900 <= year <= 2200 and type(seq) is int and 1 <= seq <= 500,
@@ -62,7 +62,7 @@ def normalize(data: dict) -> dict:
     q["qid"] = f"{q['subject']}-{year}-{seq:03d}"
     q["stem"] = text(q.get("stem"), 16000)
     q["source"] = text(q.get("source"), 240)
-    labels = q.get("topics")
+    labels = q.get("topics", [])
     require(
         isinstance(labels, list) and 1 <= len(labels) <= 15,
         "Provide one primary topic and optional secondary topics",
@@ -74,7 +74,7 @@ def normalize(data: dict) -> dict:
     q["possible"] = number(q.get("possible", 1))
     require(q["possible"] > 0, "Maximum score must be positive")
     if kind in ("single", "multiple"):
-        choices = q.get("choices")
+        choices = q.get("choices", {})
         require(
             isinstance(choices, dict)
             and 2 <= len(choices) <= 10

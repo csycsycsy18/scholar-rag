@@ -128,7 +128,7 @@ def scores(db, settings, entity, allowed, *, query_vector=None, seed=None):
         require(targets, "Seed has no embeddings. Run index.")
     else:
         targets["query"] = normalized(query_vector, settings.dimensions)
-    result = {}
+    result: dict[str, dict[str, float]] = {}
     for channel in sorted(allowed):
         target = targets.get(channel, targets.get("combined", targets.get("query")))
         if target is None:

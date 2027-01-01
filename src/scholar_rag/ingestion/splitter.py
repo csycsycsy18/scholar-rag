@@ -11,7 +11,7 @@ CHOICE = re.compile(r"^\s*[\[（(]?([A-J])(?:[\]）)]|[.．、])\s*(.+)$")
 
 def split_numbered(parts, expected):
     require(1 <= expected <= 500, "Specify expected item count")
-    items = []
+    items: list[dict] = []
     for page, part in enumerate(parts, 1):
         for line in part.splitlines():
             mark = MARKER.match(line)

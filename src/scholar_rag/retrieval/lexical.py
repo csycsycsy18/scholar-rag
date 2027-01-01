@@ -45,7 +45,29 @@ EXPANSIONS = {
     "politics": [(r"劳动.{0,6}报酬", "工资 劳动力"), (r"对立.{0,5}统一", "矛盾 辩证法")],
 }
 STOP = set(
-    "关于 题目 一道 查找 给我 哪个 什么 如何 多少 相关 试题 考研 的是 the a an is and to of in".split()
+    [
+        "关于",
+        "题目",
+        "一道",
+        "查找",
+        "给我",
+        "哪个",
+        "什么",
+        "如何",
+        "多少",
+        "相关",
+        "试题",
+        "考研",
+        "的是",
+        "the",
+        "a",
+        "an",
+        "is",
+        "and",
+        "to",
+        "of",
+        "in",
+    ]
 )
 TOKEN = re.compile(r"[a-z]+(?:/[a-z]+)*\d*|\d+|[\u4e00-\u9fff]+")
 
@@ -60,7 +82,7 @@ def expand(course, raw):
 def terms(raw: str) -> Counter:
     raw = unicodedata.normalize("NFKC", raw).casefold()
     raw = re.sub(r"(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])", "", raw)
-    out = Counter()
+    out: Counter[str] = Counter()
     for match in TOKEN.findall(raw):
         if "\u4e00" <= match[0] <= "\u9fff":
             out.update(

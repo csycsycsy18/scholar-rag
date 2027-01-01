@@ -31,7 +31,7 @@ VISUAL = re.compile("图形|图示|图中|拓扑|波形|时序图|配图|图像|
 
 def fuse(signals, weights, constant, depth):
     """Competition ranking gives all candidates in a tie the same contribution."""
-    totals = defaultdict(float)
+    totals: dict[str, float] = defaultdict(float)
     for channel, w in weights.items():
         active = [
             (ref, entry[channel])
@@ -271,7 +271,7 @@ def search_documents(
     require(1 <= limit <= 50, "Invalid limit")
     query = text(query, 512)
     rows = documents.sections(db, course, key, revision, appendix)
-    chosen = {}
+    chosen: dict[str, dict] = {}
     for r in rows:
         chosen.setdefault(chunk_ref(r), r)
     signals = {
