@@ -1,0 +1,32 @@
+{"subject":"cs","query":"什么数据结构让最后压入的字符先出来","targets":["cs-2024-001","cs-2024-002"]}
+{"subject":"cs","query":"队列如何对无权图进行分层搜索","targets":["cs-2024-003"]}
+{"subject":"cs","query":"图里不直达终点反而更短","targets":["cs-2024-004"]}
+{"subject":"cs","query":"GBN 三位序号能同时发几帧","targets":["cs-2024-005"]}
+{"subject":"cs","query":"选择重传的接收端窗口多大才安全","targets":["cs-2024-006"]}
+{"subject":"cs","query":"哪个页面距上次访问最久","targets":["cs-2024-007"]}
+{"subject":"cs","query":"等待和运行时长对调度优先级的影响","targets":["cs-2024-008"]}
+{"subject":"cs","query":"小端存储最低地址的内容","targets":["cs-2024-010"]}
+{"subject":"math","query":"求三角函数比值在零处的极限","targets":["math-2024-001"]}
+{"subject":"math","query":"根式的差要怎么化简","targets":["math-2024-002"]}
+{"subject":"math","query":"复合指数函数求导","targets":["math-2024-003"]}
+{"subject":"math","query":"对称区间计算积分","targets":["math-2024-004"]}
+{"subject":"math","query":"三角形里的二重积分交换顺序","targets":["math-2024-005","math-2024-006"]}
+{"subject":"math","query":"带初值的一阶微分方程","targets":["math-2024-007"]}
+{"subject":"math","query":"齐次方程的解空间有几维","targets":["math-2024-011"]}
+{"subject":"math","query":"配平方把混合项消去","targets":["math-2024-010"]}
+{"subject":"english","query":"What prompted the library to reschedule its event?","targets":["english-2024-001"]}
+{"subject":"english","query":"Did the number of people at the library workshop change?","targets":["english-2024-002"]}
+{"subject":"english","query":"给园艺故事选择一个标题","targets":["english-2024-003"]}
+{"subject":"english","query":"guess the meaning of spare","targets":["english-2024-004"]}
+{"subject":"english","query":"Is the map editor convinced?","targets":["english-2024-005"]}
+{"subject":"english","query":"choose a connector showing contrast","targets":["english-2024-007"]}
+{"subject":"english","query":"中文翻译拥挤的阅读空间","targets":["english-2024-009"]}
+{"subject":"english","query":"写信约同学参加周末活动","targets":["english-2024-010"]}
+{"subject":"politics","query":"用试验检验提出的设想","targets":["politics-2024-001"]}
+{"subject":"politics","query":"从调研到回访说明了什么","targets":["politics-2024-002"]}
+{"subject":"politics","query":"辩证分析怎样找出主要矛盾","targets":["politics-2024-003"]}
+{"subject":"politics","query":"商品价值和使用价值体现哪两类劳动","targets":["politics-2024-005"]}
+{"subject":"politics","query":"工作日中除去必要劳动的小时数","targets":["politics-2024-006"]}
+{"subject":"politics","query":"研究中主动勘误体现的职业品质","targets":["politics-2024-007"]}
+{"subject":"politics","query":"如何对照不同历史记录","targets":["politics-2024-009"]}
+{"subject":"politics","query":"公共利益与志愿服务的关系","targets":["politics-2024-010"]}
