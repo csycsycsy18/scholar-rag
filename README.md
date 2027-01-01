@@ -1,5 +1,7 @@
 # ScholarRAG
 
+[**v1.0.0**](https://github.com/csycsycsy18/scholar-rag/releases/tag/v1.0.0)　·　Python 3.12–3.14　·　[MIT](LICENSE)
+
 **从一条口语化问题，找到能核对原文、能完整作答、也能安排复习的练习。**
 
 [English](README.en.md) · [架构与边界](docs/architecture.md) · [检索实验](benchmarks/reports/README.md) · [接入自己的数据](docs/ingestion.md) · [隐私约定](SECURITY.md)
@@ -98,3 +100,7 @@ flowchart LR
 | Codex 适配 | [检索](skills/scholar-rag-search/SKILL.md) · [备课](skills/scholar-rag-tutor/SKILL.md) · [入库](skills/scholar-rag-ingest/SKILL.md) · [复习](skills/scholar-rag-study/SKILL.md) |
 
 当前面向单人使用。核心包返回检索证据和教学上下文，解释生成由宿主助手完成。程序不自动安装用户级技能，也不向笔记平台发布内容。贡献前请阅读 [CONTRIBUTING](CONTRIBUTING.md)。
+
+## 许可
+
+仓库内本项目代码、文档和原创演示数据按 [MIT](LICENSE) 授权。依赖和外部模型遵循各自许可。使用者自行导入的文档、习题和记录不因使用本工具而改变授权。

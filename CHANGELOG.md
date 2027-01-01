@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — Portable extraction
+## 1.0.0 — 2027-01-01 · First standalone release
 
 - Introduced isolated SQLite and loopback PostgreSQL profiles, checksummed migrations and content-addressed document revisions.
 - Added reviewable numbered-PDF drafts, shared material, page regions and optional local Windows OCR.

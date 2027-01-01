@@ -1,5 +1,7 @@
 # ScholarRAG
 
+[**v1.0.0**](https://github.com/csycsycsy18/scholar-rag/releases/tag/v1.0.0) · Python 3.12–3.14 · [MIT](LICENSE)
+
 [中文](README.md) · [Retrieval results](benchmarks/reports/README.md) · [Privacy](SECURITY.md)
 
 ScholarRAG is a Python package and JSON CLI for evidence-based study. It connects versioned course notes to practice items and uses graded attempts to plan reviews. It runs without an LLM. A host assistant can use the returned evidence to teach a lesson.
@@ -35,3 +37,7 @@ A quiz preview does not persist answers. Use the preview UUID with the same opti
 The public benchmark uses 32 queries on small, per-subject candidate pools. Single-vector retrieval hit 29 targets at rank one; fusion and re-ranking hit 28. All four routes and the evaluation limitations are [documented with per-query results](benchmarks/reports/README.md). To reproduce sparse retrieval, run `uv run --no-sync python benchmarks/evaluate.py`.
 
 See [architecture](docs/architecture.md), [deployment](docs/deployment.md), [examples](examples) and [contribution guidelines](CONTRIBUTING.md). The package is designed for a single learner. It contains no hosted generation service, historical test papers, user notes or pretrained weights.
+
+## License
+
+Project code, documentation and original demo content are available under the [MIT License](LICENSE). Dependencies and separately downloaded models retain their own terms. Importing a document does not change its ownership or grant permission to redistribute it.

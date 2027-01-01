@@ -4,7 +4,9 @@ build-backend = "hatchling.build"
 
 [project]
 name = "scholar-rag"
-version = "0.1.0"
+version = "1.0.0"
+license = "MIT"
+license-files = ["LICENSE"]
 description = "Study assistant toolkit for traceable hybrid retrieval and adaptive practice"
 readme = "README.md"
 requires-python = ">=3.12,<3.15"
@@ -20,6 +22,13 @@ neural = ["onnxruntime>=1.23.2,<2", "tokenizers>=0.22.1,<0.24", "numpy>=2.2,<3"]
 
 [dependency-groups]
 dev = ["pytest>=8.4,<10", "ruff>=0.12,<1", "mypy>=1.16,<2"]
+
+[project.urls]
+Repository = "https://github.com/csycsycsy18/scholar-rag"
+Documentation = "https://github.com/csycsycsy18/scholar-rag/tree/main/docs"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/", "tests/", "scripts/", "examples/", "configs/", "benchmarks/", "docs/", "README.md", "README.en.md", "compose.yaml", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "uv.lock", "LICENSE", "skills/"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/scholar_rag"]
