@@ -1,0 +1,4 @@
+interface:
+  display_name: "ScholarRAG 学习与复习"
+  short_description: "使用 ScholarRAG 预览和开始测验、分步批改、复习错题并查看掌握度。"
+  default_prompt: "用 $scholar-rag-study 查看薄弱考点，先出一份不记分的预览。"

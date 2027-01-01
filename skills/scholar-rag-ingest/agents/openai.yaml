@@ -1,0 +1,4 @@
+interface:
+  display_name: "ScholarRAG 资料管理"
+  short_description: "预览学习资料和题库入库，核对增量、历史版本、附录隔离和证据绑定。"
+  default_prompt: "用 $scholar-rag-ingest 先预览指定讲义的入库变化，不写入。"

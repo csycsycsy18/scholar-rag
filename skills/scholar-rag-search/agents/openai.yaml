@@ -1,0 +1,4 @@
+interface:
+  display_name: "ScholarRAG 题目检索"
+  short_description: "在已配置的 ScholarRAG 题库中查原题、同考点练习、共用材料和题图。"
+  default_prompt: "用 $scholar-rag-search 查找滑动窗口相关的练习并保留题号。"

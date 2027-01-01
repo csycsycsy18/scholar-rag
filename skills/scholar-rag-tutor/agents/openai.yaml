@@ -1,0 +1,4 @@
+interface:
+  display_name: "ScholarRAG 课程助手"
+  short_description: "按当前资料、已评分证据和预留题准备课程，生成可核对的笔记草稿。"
+  default_prompt: "用 $scholar-rag-tutor 根据当前资料讲解二重积分换序，留一道练习。"
