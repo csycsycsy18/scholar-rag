@@ -101,6 +101,7 @@ def main():
                 "pytest",
                 "-q",
                 "tests/integration/test_postgres.py",
+                "tests/integration/test_combined.py",
                 "--tb=short",
             ],
             env=env,
