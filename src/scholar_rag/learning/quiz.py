@@ -187,8 +187,8 @@ def record(db, course, uid, action, payload):
                     credits = dump(dict.fromkeys(q["topics"], score / q["possible"]))
                     reason = (reason or auto) if score < q["possible"] else None
                 db.execute(
-                    """INSERT INTO attempts(subject,id,slot,submitted,response,earned,credits,reason)
-                              VALUES(?,?,?,?,?,?,?,?)""",
+                    """INSERT INTO attempts(subject,id,slot,submitted,response,earned,credits,reason,event_order)
+                              VALUES(?,?,?,?,?,?,?,?,(SELECT coalesce(max(event_order),0)+1 FROM attempts))""",
                     (*keys, instant(), dump(saved), score, credits, reason),
                 )
         else:

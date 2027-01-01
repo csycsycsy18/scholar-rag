@@ -13,7 +13,7 @@ def test_init_and_rollback(tmp_path):
     assert not settings.db_path.exists()
     for _ in range(2):
         with connect(settings, initialize=True) as db:
-            assert db.scalar("SELECT count(*) FROM schema_revisions") == 4
+            assert db.scalar("SELECT count(*) FROM schema_revisions") == 5
     with connect(settings, write=True, rollback=True) as db:
         db.execute("INSERT INTO topics VALUES(?,?)", ("cs", "demo"))
     with connect(settings) as db:

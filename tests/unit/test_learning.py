@@ -1,5 +1,4 @@
 from datetime import date, timedelta
-from uuid import uuid4
 
 import pytest
 
@@ -45,11 +44,20 @@ def seed(s):
         publish(db, cases, plan(db, cases)[1]["token"])
 
 
-def test_session(tmp_path):
+def test_session(tmp_path, monkeypatch):
+    # Every response shares a clock tick. UUID order opposes submission order.
+    from uuid import UUID
+
+    monkeypatch.setattr(quiz, "instant", lambda: "2024-03-01T12:00:00+00:00")
+    ticks = iter([4, 3, 2, 1])
+
+    def fixed_id():
+        return str(UUID(int=next(ticks)))
+
     s = Settings(tmp_path)
     seed(s)
     a, b, c = [f"politics-2023-00{i}" for i in (1, 2, 3)]
-    uid = str(uuid4())
+    uid = fixed_id()
     with connect(s) as db:
         preview = quiz.plan(db, "politics", uid, ids=[a, c])
         assert not preview["recorded"] and not quiz.history(db, "politics")
@@ -88,9 +96,12 @@ def test_session(tmp_path):
         quiz.record(db, "政治", uid, "close", None)
         assert quiz.history(db, "政治")[0]["graded"] == 2
         assert quiz.plan(db, "政治", mode="weak")["items"][0]["qid"] == b
-        assert not quiz.plan(db, "政治", mode="review", due_only=True)["items"]
+        from datetime import UTC, datetime
+
+        assert not inventory(db, "政治", datetime(2024, 3, 1, 13, tzinfo=UTC))[a]["due"]
+        assert inventory(db, "政治", datetime(2024, 3, 2, 13, tzinfo=UTC))[a]["due"]
         for status in ("reinforce", "resolved", "wrong"):
-            retry = str(uuid4())
+            retry = fixed_id()
             quiz.plan(db, "政治", retry, start=True, ids=[a])
             quiz.record(
                 db,

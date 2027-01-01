@@ -31,7 +31,7 @@ def inventory(db, course, now=None):
     for entry in db.all(
         """SELECT i.qid,q.closed,a.submitted,a.earned,a.reason,a.credits
         FROM items i JOIN quizzes q USING(subject,id) LEFT JOIN attempts a USING(subject,id,slot)
-        WHERE i.subject=? ORDER BY a.submitted,i.id""",
+        WHERE i.subject=? ORDER BY a.event_order""",
         (s,),
     ):
         item = rows[entry["qid"]]
