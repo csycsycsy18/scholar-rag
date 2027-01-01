@@ -1,0 +1,31 @@
+name: scholarrag
+x-postgres: &database
+  image: pgvector/pgvector@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U scholar -d $$POSTGRES_DB"]
+    interval: 2s
+    timeout: 3s
+    retries: 30
+  restart: "no"
+services:
+  dev:
+    <<: *database
+    profiles: ["dev"]
+    ports: ["127.0.0.1:55431:5432"]
+    environment:
+      POSTGRES_USER: scholar
+      POSTGRES_DB: scholar_rag_dev
+      POSTGRES_PASSWORD: ${SCHOLAR_DEV_PASSWORD:-}
+    volumes: ["development:/var/lib/postgresql/data"]
+  test:
+    <<: *database
+    profiles: ["test"]
+    ports: ["127.0.0.1:55432:5432"]
+    environment:
+      POSTGRES_USER: scholar
+      POSTGRES_DB: scholar_rag_test
+      POSTGRES_PASSWORD: ${SCHOLAR_TEST_PASSWORD:-}
+    tmpfs:
+      - /var/lib/postgresql/data
+volumes:
+  development:
