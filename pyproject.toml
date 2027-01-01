@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scholar-rag"
+version = "0.1.0"
+description = "Study assistant toolkit for traceable hybrid retrieval and adaptive practice"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = []
+
+[project.scripts]
+scholar-rag = "scholar_rag.cli:main"
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2.4,<4"]
+pdf = ["pypdfium2>=4.30,<6", "pillow>=11,<14"]
+neural = ["onnxruntime>=1.23.2,<2", "tokenizers>=0.22.1,<0.24", "numpy>=2.2,<3"]
+
+[dependency-groups]
+dev = ["pytest>=8.4,<10", "ruff>=0.12,<1", "mypy>=1.16,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scholar_rag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["postgres: requires the disposable ScholarRAG PostgreSQL test instance", "neural: opt-in local embedding and reranker checks"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "SIM", "RUF100"]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+ignore_missing_imports = true
+warn_unused_ignores = true

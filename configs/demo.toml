@@ -1,0 +1,6 @@
+[retrieval]
+embedder = "off"
+reranker = "off"
+
+[storage]
+profile = "demo"
