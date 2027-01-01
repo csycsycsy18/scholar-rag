@@ -9,6 +9,9 @@ from scholar_rag.retrieval.lexical import expand, terms
 
 
 def test_words():
+    assert (terms("回退 N 帧") & terms("GBN")).total() > 0
+    assert (terms("回退Ｎ帧") & terms("GBN")).total() > 0
+    assert not (terms("abc gb n") & terms("GBN"))
     assert (terms("快表") & terms("TLB")).total() > 0
     assert "换序" in expand("math", "交换积分的顺序")
     assert terms("滑动 窗口")["动窗"] == 1

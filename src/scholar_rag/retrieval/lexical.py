@@ -92,9 +92,13 @@ def terms(raw: str) -> Counter:
             )
         elif match not in STOP and not match.isdigit():
             out[match] += 1
+    # Permit whitespace at Chinese/Latin boundaries without joining unrelated English words.
+    mixed = re.sub(r"(?<=[\u4e00-\u9fff])\s+(?=[a-z])|(?<=[a-z])\s+(?=[\u4e00-\u9fff])", "", raw)
     for family in ALIASES:
         if any(
-            (alias in out) if alias.isascii() and " " not in alias else (alias in raw)
+            (alias in out)
+            if alias.isascii() and " " not in alias
+            else (alias in raw or alias in mixed)
             for alias in family
         ):
             out["@" + family[0]] += 2
